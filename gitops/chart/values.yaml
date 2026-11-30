@@ -1,0 +1,29 @@
+replicaCount: 4
+
+image:
+  # Replace <owner>/<repo> with your fork, in lowercase.
+  repository: ghcr.io/padok-team/training-kargo-argo-rollout/demo-app
+  # Defaults to the chart appVersion. Kargo updates this value on promotion.
+  tag: ""
+  pullPolicy: IfNotPresent
+
+service:
+  port: 80
+
+# Exposes the app through the Envoy Gateway installed by the setup script.
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: eg
+      namespace: envoy-gateway-system
+  hostnames:
+    - demo-app.localhost
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 32Mi
+  limits:
+    memory: 64Mi
+
+podAnnotations: {}
