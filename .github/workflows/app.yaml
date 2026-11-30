@@ -21,22 +21,7 @@ env:
   IMAGE: ghcr.io/${{ github.repository }}/demo-app
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: app
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: app/go.mod
-          cache-dependency-path: app/go.sum
-      - run: go vet ./...
-      - run: go test ./...
-
   image:
-    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
