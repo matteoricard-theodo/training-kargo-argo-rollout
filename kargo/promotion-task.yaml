@@ -20,9 +20,9 @@ metadata:
 spec:
   vars:
     - name: gitopsRepo
-      value: https://github.com/<github-user>/training-kargo-argo-rollout.git
+      value: https://github.com/matteoricard-theodo/training-kargo-argo-rollout.git
     - name: imageRepo
-      value: ghcr.io/<github-user>/training-kargo-argo-rollout/demo-app
+      value: ghcr.io/matteoricard-theodo/training-kargo-argo-rollout/demo-app
   steps:
     # TODO: check out two working trees of your repository:
     #   ./src  the commit of main carried by the Freight

@@ -12,7 +12,7 @@ spec:
   interval: 1m
   subscriptions:
     # TODO: subscribe to the image pushed by the GitHub workflow:
-    #   ghcr.io/<github-user>/training-kargo-argo-rollout/demo-app
+    #   ghcr.io/matteoricard-theodo/training-kargo-argo-rollout/demo-app
     # Only semver tags >= 1.0.0 should be picked up.
     - image: {}
 

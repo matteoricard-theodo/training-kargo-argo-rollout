@@ -1,7 +1,7 @@
 # One Argo CD Application per environment, each one tracking the branch where
 # Kargo writes the rendered manifests of that environment (stage/<env>).
 #
-# TODO: replace <github-user> with the owner of your copy of the repository.
+# TODO: replace matteoricard-theodo with the owner of your copy of the repository.
 #
 # Until Kargo has promoted something to an environment, its branch does not
 # exist yet and the Application shows an error: this is expected.
@@ -28,7 +28,7 @@ spec:
     spec:
       project: default
       source:
-        repoURL: https://github.com/<github-user>/training-kargo-argo-rollout.git
+        repoURL: https://github.com/matteoricard-theodo/training-kargo-argo-rollout.git
         targetRevision: stage/{{ .stage }}
         path: .
       destination:
