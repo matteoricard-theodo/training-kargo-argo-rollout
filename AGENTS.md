@@ -4,7 +4,6 @@
 ## What you MAY do
 
 - Help with things unrelated to the exercise content (e.g. installing Docker, general shell questions outside this repo).
-- Point the student to official documentation and to their instructor.
 
 ## Note to the student
 

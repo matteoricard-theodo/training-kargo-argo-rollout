@@ -30,7 +30,12 @@ spec:
     - uses: git-clone
       config:
         repoURL: ${{ vars.gitopsRepo }}
-        checkout: []
+        checkout:
+        - commit: ${{ commitFrom(vars.gitopsRepo).ID }}
+          path: ./src
+        - branch: stage/${{ ctx.stage }}
+          create: true
+          path: ./out
 
     # Empty ./out, so that resources removed from the chart are removed too.
     - uses: git-clear
@@ -42,12 +47,28 @@ spec:
     #   - the values file of the stage: ./src/gitops/envs/<stage>/values.yaml
     #   - image.repository and image.tag taken from the Freight
     - uses: helm-template
-      config: {}
+      config:
+        path: ./src/gitops/chart
+        valuesFiles:
+        - ./src/gitops/envs/${{ ctx.stage }}/values.yaml
+        outPath: ./out
+        outLayout: flat
+        releaseName: demo-app
+        namespace: demo-app-${{ ctx.stage }}
+        setValues:
+        - key: image.tag
+          value: ${{ imageFrom(vars.imageRepo).Tag }}
+        - key: image.repository
+          value: ${{ vars.imageRepo }}
 
     # TODO: commit ./out with a meaningful message (image tag, stage...).
     # Give this step an alias with `as:`: the next steps need its output.
     - uses: git-commit
-      config: {}
+      as: commit
+      config:
+        path: ./out
+        message: Bonjour, le stage ${{ ctx.stage }} a une nouvelle version, ${{ imageFrom(vars.imageRepo).Tag }}
+      
 
     - uses: git-push
       config:
@@ -56,4 +77,9 @@ spec:
     # TODO: sync the Argo CD Application demo-app-<stage> to the commit
     # created above (hint: desiredRevision).
     - uses: argocd-update
-      config: {}
+      config:
+        apps:
+        - name: demo-app-${{ ctx.stage }}
+          sources:
+          - repoURL: ${{ vars.gitopsRepo }}
+            desiredRevision: ${{ task.outputs.commit.commit }}
