@@ -1,4 +1,3 @@
----
 # Source: demo-app/templates/loadgen.yaml
 # Sends a steady flow of requests to the app *through the Gateway*, so that
 # the traffic split applied by Argo Rollouts is exercised and the canary
