@@ -10,7 +10,7 @@
 set -euo pipefail
 
 CLUSTER_NAME="${CLUSTER_NAME:-workshop}"
-HTTP_PORT="${HTTP_PORT:-80}"
+HTTP_PORT="${HTTP_PORT:-8080}"
 
 for cmd in docker kind kubectl; do
   command -v "$cmd" >/dev/null || { echo "error: '$cmd' is required but not installed" >&2; exit 1; }
