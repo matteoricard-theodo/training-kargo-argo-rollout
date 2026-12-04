@@ -11,11 +11,21 @@ metadata:
   namespace: demo-app
 spec:
   # TODO: accept Freight coming directly from the demo-app Warehouse.
-  requestedFreight: []
+  requestedFreight:
+  - origin:
+      name: demo-app
+      kind: Warehouse
+    sources:
+      direct: true
+
   # TODO: run the "promote" PromotionTask.
   promotionTemplate:
     spec:
-      steps: []
+      steps:
+      - task: 
+          name: promote
+          kind: PromotionTask
+
 ---
 apiVersion: kargo.akuity.io/v1alpha1
 kind: Stage
@@ -24,10 +34,41 @@ metadata:
   namespace: demo-app
 spec:
   # TODO: accept only Freight that has been verified in dev.
-  requestedFreight: []
-  # TODO: run the "promote" PromotionTask.
+  requestedFreight:
+  - origin:
+      kind: Warehouse
+      name: demo-app
+    sources:
+      availabilityStrategy: All
+      stages:
+      - dev
+
   promotionTemplate:
     spec:
-      steps: []
+      steps:
+      - task: 
+          name: promote
 ---
 # TODO: the prod Stage, accepting only Freight verified in preprod.
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: prod
+  namespace: demo-app
+spec:
+  # TODO: accept only Freight that has been verified in dev.
+  requestedFreight:
+  - origin:
+      kind: Warehouse
+      name: demo-app
+    sources:
+      availabilityStrategy: All
+      stages:
+      - dev
+      - preprod
+
+  promotionTemplate:
+    spec:
+      steps:
+      - task: 
+          name: promote

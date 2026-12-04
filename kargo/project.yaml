@@ -15,4 +15,13 @@ metadata:
 spec:
   # TODO: enable auto-promotion for the dev and preprod Stages only.
   # prod must stay a manual promotion.
-  promotionPolicies: []
+  promotionPolicies:
+  - stageSelector:
+      name: dev
+    autoPromotionEnabled: true
+  - stageSelector:
+      name: preprod
+    autoPromotionEnabled: true
+  - stageSelector:
+      name: prod
+    autoPromotionEnabled: false

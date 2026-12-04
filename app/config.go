@@ -10,8 +10,8 @@ package main
 
 // Color is displayed by the web UI. Change it on every release so you can
 // *see* the traffic shifting between the stable and the canary versions.
-// Any CSS color works: "royalblue", "#ff7f50", "rgb(46, 204, 113)"...
-const Color = "royalblue"
+// Any CSS color works: "royalblue", "#ff7f50", "rgb(206, 25, 158)"...
+const Color = rgb(206, 25, 158)
 
 // ErrorRate is the fraction (between 0 and 1) of requests to /api/info that
 // answer with an HTTP 500. Set it to something like 0.5 to ship a "broken"
