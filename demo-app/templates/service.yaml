@@ -1,0 +1,19 @@
+---
+# Source: demo-app/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: demo-app
+  labels:
+    app.kubernetes.io/name: demo-app
+    app.kubernetes.io/instance: demo-app
+    helm.sh/chart: demo-app-0.1.0
+    app.kubernetes.io/managed-by: Helm
+spec:
+  selector:
+    app.kubernetes.io/name: demo-app
+    app.kubernetes.io/instance: demo-app
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
