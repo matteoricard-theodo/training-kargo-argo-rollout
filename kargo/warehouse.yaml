@@ -14,9 +14,16 @@ spec:
     # TODO: subscribe to the image pushed by the GitHub workflow:
     #   ghcr.io/matteoricard-theodo/training-kargo-argo-rollout/demo-app
     # Only semver tags >= 1.0.0 should be picked up.
-    - image: {}
+    
+    - name: image
+      image:  
+        repoURL: ghcr.io/matteoricard-theodo/training-kargo-argo-rollout/demo-app
+        constraint: ^1.0.0
 
     # TODO: subscribe to the main branch of your repository, so that a change
     # to the Helm chart or to the environment values also produces Freight.
     # Commits that only touch app/ must NOT produce Freight.
-    - git: {}
+    - git: 
+        repoURL: https://github.com/matteoricard-theodo/training-kargo-argo-rollout
+        branch: main
+
