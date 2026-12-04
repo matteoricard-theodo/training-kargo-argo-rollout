@@ -1,0 +1,54 @@
+# Source: demo-app/templates/loadgen.yaml
+# Sends a steady flow of requests to the app *through the Gateway*, so that
+# the traffic split applied by Argo Rollouts is exercised and the canary
+# analysis always has metrics to work with, even with no browser open.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-app-loadgen
+  labels:
+    app.kubernetes.io/name: demo-app
+    app.kubernetes.io/instance: demo-app
+    helm.sh/chart: demo-app-0.1.0
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/component: loadgen
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: demo-app
+      app.kubernetes.io/component: loadgen
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: demo-app
+        app.kubernetes.io/component: loadgen
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        # curl_user in the curlimages/curl image (numeric, for runAsNonRoot).
+        runAsUser: 100
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: loadgen
+          image: mirror.gcr.io/curlimages/curl:latest
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              echo "Sending ~10 req/s to demo-app-prod.localhost via http://training-gateway.envoy-gateway-system"
+              while true; do
+                curl -s -o /dev/null --max-time 2 -H "Host: demo-app-prod.localhost" http://training-gateway.envoy-gateway-system/api/info
+                sleep 0.1
+              done
+          resources:
+            requests:
+              cpu: 5m
+              memory: 8Mi
+            limits:
+              memory: 32Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
